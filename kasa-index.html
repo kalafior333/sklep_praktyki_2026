@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KASA SAMOOBSŁUGOWA</title>
+    <link rel="stylesheet" href="kasa.css">
+</head>
+<body>
+    <div class="left">
+        <div class="circle" onclick="shopStart()">
+            START!
+        </div>
+    </div>
+    <div class="right">
+        <div class="app">Nowa aplikacja Żuczek+</div>
+        <img src="./zdjęcia/ręka.svg" alt="ręka z telefonem" class="handle">
+    </div>
+    <div class="payment">
+        <img src="./zdjęcia/visa.png" alt="visa logo" width="140px" height="80px">
+        <img src="./zdjęcia/mastercard.png" alt="mastercard logo" height="80px" class="mastercard">
+        <img src="./zdjęcia/sodexo.png" alt="sodexo logo" height="80px">
+        <img src="./zdjęcia/blik.png" alt="blik logo" height="80px">
+    </div>
+    <div class="info">
+        <span>Płatność tylko kartą lub bonem!</span>
+    </div>
+    <div class="name">
+        <h3>Żuczek - twój ulubiony market</h3>
+        <h4>Kasa samoobsługowa</h4>
+    </div>
+    <script>
+        function shopStart() {
+            window.location.href = "kasa.php"
+        }
+    </script>
+</body>
+</html>

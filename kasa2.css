@@ -1,0 +1,336 @@
+@import url('https://googleapis.com');
+
+:root {
+  --font-mini: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-max: 'Roboto Condensed', sans-serif;
+  --white-bg: #fefeff;
+  --blue-bg: #072297;
+  --grey-bg: #9c9595;
+
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    font-family: var(--font-max);
+    -webkit-user-drag: none;
+    
+}
+
+body {
+    background-color: var(--white-bg);
+    margin: 0;
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    overflow-x: hidden;
+}
+
+.right, .left {
+    height: 100vh;
+}
+
+.right {
+    width: 70vw !important;
+}
+
+.left {
+    width: 30vw !important;
+    border-right: 0.6px solid var(--grey-bg);
+}
+
+header {
+    padding: 5px;
+    border-bottom: 0.6px solid var(--grey-bg);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    max-height: 10%;
+}
+
+
+header > div {
+    background-color: var(--blue-bg);
+    width: 45px;
+    height: 40px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    color: var(--white-bg);
+    font-weight: 700;
+}
+.product-list-position {
+    padding: 5px;
+    margin: 5px;
+}
+.product-list {
+    max-height: 80%;
+    overflow-y: auto;
+    scrollbar-width: none;
+    margin: 8px;
+    background-color: #fcfafa;
+    border-radius: 12px;
+}
+
+
+.product-high-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-size: 30px;
+}
+.product-low-line {
+    font-size: 20px;
+    color: var(--grey-bg);
+}
+
+footer {
+    border-top: 0.6px solid var(--grey-bg);
+}
+footer h1 {
+    text-align: right;
+    padding: 10px;
+    font-size: 35px;
+}
+footer p {
+    text-align: right;
+    padding: 3px 10px;
+    color: var(--grey-bg);
+}
+
+.right-high {
+    height: 25vh;
+    width: 70vw;
+    position: relative;
+}
+
+.buttons {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.language, .help {
+    border: 0.6px solid var(--grey-bg);
+    padding: 15px;
+    border-radius: 3px;
+}
+
+.right-high p {
+    color: var(--blue-bg);
+    font-size: 40px;
+    font-weight: 600;
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+}
+
+.categories-list {
+    height: 75vh;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+.categories-list-position {
+    display: flex;
+    background-color: #f1f1f1;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 220px;
+    width: 220px;
+    border-radius: 12px;
+    margin: 15px;
+    border: 1px solid var(--grey-bg);
+    box-shadow: 2px 2px 5px #c4bdbd;
+    font-size: 22px;
+    font-weight: 800;
+    transition: .1s ease-in-out;
+    text-transform: uppercase;
+}
+
+.categories-list-position:hover {
+    box-shadow: 5px 5px 15px #c4bdbd;
+}
+
+
+.pay {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    background-color: var(--blue-bg);
+    color: white;
+    padding: 20px 45px;
+    font-size: 30px;
+    border-radius: 12px;
+    font-weight: 800;
+    border: none;
+    outline: none;
+    text-decoration: none;
+}
+.pay:hover, .categories-list-position:hover, .language:hover, .help:hover {
+    cursor: pointer;
+}
+
+
+.return {
+    background-color: var(--blue-bg);
+    color: white;
+    border-radius: 12px;
+    padding: 0px 15px;
+    margin-left: 15px;
+    display: inline-block;
+}
+
+.return-hide {
+    display: none;
+}
+
+.return:hover {
+    cursor: pointer;
+}
+
+
+.amount-popup-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.45);
+    z-index: 999;
+    animation: popupBackgroundFade 0.3s ease-in-out;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.amount-panel-border {
+    background-color: var(--white-bg);
+    border: 1px solid var(--grey-bg);
+    border-radius: 12px;
+    width: 25vw;
+    height: 80vh;
+    animation: popupPanelFade 0.3s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+}
+
+
+@media  (max-width: 800px) {
+    .amount-panel-border {
+        width: 70vw;
+    }
+}
+
+@media  (min-width: 801px) and (max-width: 1500px) {
+    .amount-panel-border {
+        width: 60vw;
+    }
+}
+
+@media  (min-width: 1501px) and (max-width: 1700px) {
+    .amount-panel-border {
+        width: 50vw;
+    }
+}
+
+
+.popup-screen {
+    width: 90%;
+    height: 55px;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid var(--grey-bg);
+    outline: none;
+}
+
+.popup-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 28%);
+    gap: 5px;
+    justify-content: space-between;
+    width: 90%;
+    height: 80%;
+    padding: 5px;
+
+
+}
+
+.number-button {
+    font-weight: 800;
+    font-size: 60px;
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 2px 2px 5px #c4bdbd;
+    transition: 0.1s ease-in-out;
+
+
+}
+
+.number-button:hover {
+        box-shadow: 4px 4px 8px #ada9a9;
+}
+
+
+.next-btn {
+    background-color: var(--blue-bg);
+    color: white;
+}
+
+
+
+
+@keyframes popupBackgroundFade {
+    from {
+        background-color: rgba(0, 0, 0, 0.14);
+    }
+    to {
+        background-color: rgba(0, 0, 0, 0.45);
+    }
+}
+
+@keyframes popupPanelFade {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    } 
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+.return-button {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background-color: var(--blue-bg);
+    color: white;
+    padding: 20px 45px;
+    font-size: 30px;
+    border-radius: 12px;
+    font-weight: 800;
+}
+
+.return-button:hover {
+    cursor: pointer;
+}
+
